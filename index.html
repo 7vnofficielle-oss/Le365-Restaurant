@@ -110,7 +110,14 @@
     // ====== 2. قراءة رقم الطاولة والواجهة من الرابط ======
     const params = new URLSearchParams(window.location.search);
     const tableNumber = parseInt(params.get('table')) || 1;
-    let isKitchenView = params.get('view') === 'kitchen';
+        const kitchenKey = params.get('key');
+    const SECRET_KITCHEN_KEY = '365';
+    let isKitchenView = params.get('view') === 'kitchen' && kitchenKey === SECRET_KITCHEN_KEY;
+
+    const toggleBtn = document.getElementById('toggleViewBtn');
+    if (toggleBtn) {
+      toggleBtn.classList.toggle('hidden', !isKitchenView);
+    }
 
     document.getElementById('tableBadge').textContent = `Table N° ${tableNumber}`;
 
